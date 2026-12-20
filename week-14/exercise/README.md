@@ -110,4 +110,4 @@ week-14/exercise/
 
 ## Exercise 14 demo video
 
-**Exercise 14 demo video URL: [Add your Exercise 14 demo video URL here]**
+**Exercise 14 demo video URL: https://youtu.be/cMJek2222M4
