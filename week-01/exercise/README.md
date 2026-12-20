@@ -1,37 +1,47 @@
-week-01/exercise/README.md
-# Week 1 Exercise – Introduction to PHP
+# Week 01 — Exercise 01: Introduction to PHP
 
-## 1. Task
+## Task
 
-Practice basic PHP programming concepts and learn how to create dynamic web pages using PHP.
+Complete three PHP exercises to practice basic PHP output statements, comments, PHP variables, HTML integration, loops, date and time functions, and conditional statements.
 
-## 2. Files
+## Files
 
-The PHP exercise files are stored in this folder.
+| File | Purpose |
+|---|---|
+| `hello.php` | Uses `echo`, `print`, and PHP comments to display messages. |
+| `personal.php` | Displays personal information, hobbies, and the current date and time using PHP and HTML. |
+| `greeting.php` | Displays a greeting message based on the current hour. This is the bonus challenge. |
 
-## 3. How to Run
+## How to run
 
-1. Open XAMPP Control Panel.
-2. Start Apache.
-3. Place the project folder inside the XAMPP `htdocs` directory.
-4. Open a web browser.
-5. Enter the localhost URL of the PHP file you want to run.
+1. Start Apache in XAMPP.
+2. Place the exercise folder inside the XAMPP `htdocs` directory.
+3. Open the following pages in a web browser:
+   - `http://localhost/Week%201%20Exercise/hello.php`
+   - `http://localhost/Week%201%20Exercise/personal.php`
+   - `http://localhost/Week%201%20Exercise/greeting.php`
 
-## 4. What I Built
+## What I built
 
-I practiced writing PHP scripts and displaying output on a web page.
+- A PHP page that displays messages using `echo` and `print`.
+- A personal information page using PHP variables, arrays, and a `foreach` loop.
+- A time-based greeting page using conditional statements.
 
-## 5. What I Learned
+## What I learned
 
-- Basic PHP syntax.
-- How to display output using PHP.
-- How to combine PHP with HTML.
-- How to run PHP files using XAMPP.
+- How to write basic PHP scripts.
+- How to use `echo` and `print`.
+- How to write single-line and multi-line comments.
+- How to use PHP variables and arrays.
+- How to embed PHP in HTML.
+- How to use `foreach` to display list items.
+- How to use the `date()` function.
+- How to use `if`, `elseif`, and `else`.
 
-## 6. Problems and Solutions
+## Problems and how I solved them
 
-I practiced identifying basic PHP syntax errors and learned how to run PHP files through the local Apache server using XAMPP.
+I practiced saving PHP files with the correct `.php` extension and running them through Apache using localhost. I also learned how to combine PHP code with HTML.
 
-## 7. Demo Video
+## Demo video
 
-Video URL: To be added.
+Video URL: https://youtu.be/baNFrMcD-uU
