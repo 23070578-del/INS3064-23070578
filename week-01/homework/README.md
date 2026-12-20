@@ -43,4 +43,4 @@ I needed to understand how to organize information using PHP arrays and display 
 
 ## 7. Demo Video
 
-Video URL: To be added.
+Video URL: https://youtu.be/mnVZnWOgnrI
