@@ -160,10 +160,7 @@ Get-ChildItem -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
 9. Submit an invalid CSRF token directly to the API and verify HTTP 403 JSON.
 10. Disable JavaScript and verify the existing PHP product forms still work.
 
-## Homework 14 demo video
-
-**Homework 14 demo video URL: [Add your Homework 14 demo video URL here]**
 
 ## Homework 15 demo video
 
-**Homework 15 demo video URL: [Add your Homework 15 demo video URL here]**
+**Homework 15 demo video URL: https://youtu.be/al0PujQaZMc
