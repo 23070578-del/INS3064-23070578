@@ -1,0 +1,21 @@
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies
+vendor/
+node_modules/
+
+# Media and archives
+*.mp4
+*.mkv
+*.mov
+*.zip
+*.rar
+
+# Logs and local secrets
+*.log
+.env
