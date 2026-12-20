@@ -60,4 +60,4 @@ product_manager/
 
 ## Exercise 12 demo video
 
-Demo video URL: **[Add your Exercise 12 demo video URL here]**
+Demo video URL: https://youtu.be/9zhI8V4avaI
