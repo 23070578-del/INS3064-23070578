@@ -10,7 +10,7 @@ This week focuses on Introduction to MySQL. I learned how to create and manage r
 
 - Folder: [Exercise 04](exercise/)
 - SQL file: [session04_exercise.sql](exercise/session04_exercise.sql)
-- Video: [Exercise 04 Demo](INSERT_EXERCISE_VIDEO_LINK_HERE)
+- Video: [Exercise 04 Demo] https://youtu.be/Y4ftCnri2h8
 
 ### Homework 04 – University Course Registration System
 
