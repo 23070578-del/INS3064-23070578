@@ -1,169 +1,132 @@
-# INS3064 Homework 15 — Product Management System
+# INS3064 – Homework 14: Security Audit and Hardening
 
-A PHP MVC application with MySQL/MariaDB for managing categories and products. It preserves the existing CRUD, authentication, profile, password-change, remember-me, and Homework 14 security features, and adds the Homework 15 jQuery/AJAX interface and JSON API.
+## 1. Project Overview
 
-## Project overview
+This homework improves the security of the Product Management System developed in previous weeks.
 
-The application provides a dashboard, category management, product management, account registration and login, profile updates, password changes, optional remember-me sessions, product image uploads, and server-side validation.
+The main purpose is to identify security vulnerabilities and implement security measures to protect user accounts, product data, and uploaded files.
 
-## Requirements
+## 2. Technologies Used
 
-- PHP 8 with PDO MySQL support
-- PHP Fileinfo and GD/getimagesize support
-- MySQL or MariaDB
-- Apache through XAMPP
-- A modern browser
+- PHP 8
+- MySQL
+- PDO
+- HTML5
+- CSS3
+- JavaScript
+- XAMPP
 
-## Installation and database setup
+## 3. Security Features
 
-1. Place the project at `C:\xampp2\htdocs\INS3064\product_app`.
-2. Start Apache and MySQL in XAMPP.
-3. Open `http://localhost/phpmyadmin`.
-4. Import `sql/schema.sql`, or create/import it through MySQL.
-5. The existing database name is `product_management`.
-6. Configuration is in `config/database.php`. Update the host, database, username, and password if needed.
-7. The application creates the `users` table on the first request if it is missing.
-8. Make `public/uploads/` writable by Apache.
-9. Importing the schema again does not reset existing records or insert duplicate sample records.
+### 3.1 CSRF Protection
 
-## How to run locally
+- Implemented CSRF tokens for forms.
+- Validates CSRF tokens before processing POST requests.
+- Returns HTTP 403 when a token is missing or invalid.
 
-1. Start Apache and MySQL.
-2. Open `http://localhost/INS3064/product_app/public/`.
-3. Register an account.
-4. Sign in with the username or email and password.
+### 3.2 XSS Protection
 
-Exact local URL: `http://localhost/INS3064/product_app/public/`
+- Uses `htmlspecialchars()` to escape dynamic output.
+- Protects pages from Cross-Site Scripting attacks.
 
-## Authentication features
+### 3.3 SQL Injection Protection
 
-- Registration with username, email, password, and confirmation validation
-- Password hashing with `password_hash()` and `PASSWORD_DEFAULT`
-- Login verification with `password_verify()`
-- Session ID regeneration after login
-- 30-minute session inactivity timeout
-- Remember-me login with a random token and a SHA-256 database hash
-- HttpOnly and SameSite cookies; Secure is enabled automatically over HTTPS
-- Profile email update
-- Password change
-- Logout that clears the session and remember-me state
+- Uses PDO prepared statements.
+- Disables emulated prepared statements.
 
-## Homework 14 security features
+### 3.4 Security Headers
 
-- Central CSRF generation and validation for every POST request
-- Escaped dynamic output in every application view
-- PDO prepared statements with emulated prepares disabled
-- Central security response headers
-- File-based login rate limiting: maximum 5 failures in 15 minutes
-- 2 MB upload limit
-- JPG, JPEG, PNG, and GIF extension allowlist
-- `finfo_file()` MIME validation
-- `getimagesize()` image validation
-- Random 32-character hexadecimal upload filenames
-- Protected upload and rate-limit directories
+- Adds security-related HTTP response headers.
+- Helps protect against common browser-based attacks.
 
-## Homework 15 AJAX API
+### 3.5 Login Rate Limiting
 
-Protected API endpoints use the existing session authentication and CSRF token:
+- Limits failed login attempts.
+- Allows a maximum of 5 failed attempts within 15 minutes.
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/products` | List products; supports `search` and `category_id` query parameters |
-| POST | `/api/products` | Create a product and optionally upload an image using multipart FormData |
-| DELETE | `/api/products/{id}` | Delete a product |
-| GET | `/api/categories` | List categories |
+### 3.6 Secure File Upload
 
-Query/route examples:
+- Allows supported image formats.
+- Checks file extensions and MIME types.
+- Limits uploaded files to 2 MB.
+- Generates random filenames.
+- Protects the upload directory.
 
-- `index.php?route=api&resource=products&search=mouse&category_id=1`
-- `index.php?route=api&resource=categories`
-- Pretty URLs such as `/public/api/products` are supported when Apache rewrite rules are enabled.
+### 3.7 Session and Authentication Security
 
-The API response format is:
+- Uses password hashing and verification.
+- Regenerates session IDs after login.
+- Supports secure logout and session cleanup.
+- Protects authenticated pages.
 
-```json
-{
-  "success": true,
-  "data": {},
-  "message": "Products retrieved successfully.",
-  "errors": {}
-}
-```
-
-Post and delete operations require the existing `csrf_token` session value. AJAX requests include `X-Requested-With: XMLHttpRequest`.
-
-## Homework 15 AJAX features
-
-- jQuery 3.7.1 is loaded from jsDelivr
-- The product table loads through `GET /api/products`
-- Add and delete operations work without a full page reload
-- Search is debounced by 300 milliseconds
-- Search and category filters combine
-- Loading indicator and success/error notifications are shown
-- Validation errors remain visible in the add-product modal
-- Dynamic product values are inserted through jQuery text/attribute APIs or safely encoded
-- The existing server-rendered PHP forms remain the non-JavaScript fallback
-
-## Main project structure
+## 4. Project Structure
 
 ```text
 product_app/
 ├── app/
 │   ├── controllers/
 │   ├── core/
-│   └── models/
+│   ├── models/
 │   └── views/
 ├── config/
 ├── controllers/
 ├── models/
-├── public/
-│   ├── css/
-│   │   └── style.css
-│   ├── js/
-│   │   └── app.js
-│   ├── uploads/
-│   └── index.php
 ├── sql/
-├── storage/ratelimit/
+├── storage/
 ├── views/
+├── public/
+│   └── uploads/
 ├── SECURITY_CHECKLIST.md
 └── README.md
 ```
 
-## Testing instructions
+## 5. Database Configuration
 
-1. Register and sign in.
-2. Create, edit, view, filter, and delete categories.
-3. Create, edit, view, filter, and delete products.
-4. Test valid and invalid image uploads.
-5. Submit an existing POST form after removing or changing its CSRF token; the result should be HTTP 403.
-6. Make five failed login attempts and verify the lockout message.
-7. Sign in successfully and verify that the failed-attempt counter is reset.
-8. Log out and verify that protected routes require login again.
-9. Check developer tools for the configured security response headers.
-10. Run PHP syntax checks:
+1. Start Apache and MySQL in XAMPP.
+2. Open phpMyAdmin.
+3. Select the `product_management` database.
+4. Check the database connection settings in the project configuration.
 
-```powershell
-Get-ChildItem -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
-```
+Default local XAMPP settings:
 
-### Homework 15 AJAX tests
+- Host: `localhost`
+- Database: `product_management`
+- Username: `root`
+- Password: Empty
 
-1. Sign in, open the product list, and verify that it loads through AJAX.
-2. Add a product through the modal without a full-page reload.
-3. Upload a valid JPEG, PNG, or GIF and verify the new thumbnail.
-4. Delete a product after confirmation and verify it fades out.
-5. Type in search and verify that it waits 300 milliseconds after typing stops.
-6. Clear search and verify all products return.
-7. Select a category and verify combined search/category filtering.
-8. Submit invalid product data and verify inline validation errors.
-9. Submit an invalid CSRF token directly to the API and verify HTTP 403 JSON.
-10. Disable JavaScript and verify the existing PHP product forms still work.
+## 6. How to Run
 
-## Homework 14 demo video
+1. Copy the project into:
 
-**Homework 14 demo video URL: [Add your Homework 14 demo video URL here]**
+   `C:\xampp2\htdocs\INS3064\product_app`
 
-## Homework 15 demo video
+2. Start Apache and MySQL in XAMPP.
+3. Open the project in your browser using the correct application entry point.
 
-**Homework 15 demo video URL: [Add your Homework 15 demo video URL here]**
+## 7. Security Testing Checklist
+
+- [ ] Test valid and invalid CSRF tokens.
+- [ ] Test that invalid POST requests return HTTP 403.
+- [ ] Check XSS output escaping.
+- [ ] Review PDO prepared statements.
+- [ ] Check security response headers.
+- [ ] Test login rate limiting.
+- [ ] Test image upload validation.
+- [ ] Check authentication and session protection.
+- [ ] Review `SECURITY_CHECKLIST.md`.
+
+## 8. Security Documentation
+
+The `SECURITY_CHECKLIST.md` file contains the security audit checklist and implemented security measures.
+
+## 9. Conclusion
+
+Homework 14 focuses on improving application security.
+
+The project implements CSRF protection, XSS prevention, SQL injection protection, login rate limiting, secure file uploads, and session security.
+
+These improvements help make the Product Management System safer and more reliable.
+
+## 10. Video Demonstration
+
+YouTube Video:https://youtu.be/2h6lGg9rt3A
