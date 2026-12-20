@@ -1,42 +1,53 @@
-# Week 11 Exercise
-
-This folder contains Week 11 exercises.
-# Exercise A – Product Model Class
-
-**Course:** INS3064  
-**Week:** 11  
-**Exercise:** Product Model Class
+# INS3064 – Week 11 Exercise
 
 ## Overview
 
-This exercise focuses on creating a reusable Model class and a ProductModel class using PHP and PDO.
+This folder contains three exercises for INS3064 – Week 11.
 
-## Features
+## Exercise A – Product Model Class
 
-- Find all products.
-- Find a product by ID.
-- Create a new product.
-- Update an existing product.
-- Delete a product.
-- Validate product data before creating or updating.
-- Handle validation errors using `InvalidArgumentException`.
+- Create a reusable Model class using PHP and PDO.
+- Implement CRUD operations: Create, Read, Update, and Delete.
+- Validate product name, price, and stock.
+- Handle invalid product data using exceptions.
 
-## Files
+**Video Demonstration:** https://youtu.be/wPdJNm18kTY
 
-- `model.php` – Base Model class.
-- `product_model.php` – ProductModel class.
-- `session11_exercise.php` – Script to test the model functions.
+## Exercise B – MVC Mini Project
 
-## Database
+- Build a Product Management application using MVC architecture.
+- Separate Models, Views, and Controllers.
+- Display all products.
+- View product details.
+- Handle unknown actions with a 404 error page.
 
-Database name: `week11_exercise_db`
+**Video Demonstration:** https://youtu.be/wPdJNm18kTY
+## Exercise C – Interface and Abstract Class
 
-Table name: `products`
+- Create a Renderable interface.
+- Implement an abstract BaseView class.
+- Create ProductListView, ProductDetailView, and ErrorView.
+- Return HTML content using render() methods.
+- Use view objects in the ProductController.
 
-## Video Demonstration
+**Video Demonstration:** https://youtu.be/wPdJNm18kTY
 
-https://youtu.be/wPdJNm18kTY
+## Technologies
 
-## Result
+- PHP
+- MySQL
+- PDO
+- HTML
+- CSS
+- XAMPP
+- Visual Studio Code
 
-All required Product Model functions were tested successfully, including CRUD operations and data validation
+## Course Information
+
+**Course:** INS3064  
+**Week:** 11  
+**Assignment:** Exercise 11
+
+## Author
+
+Thao
