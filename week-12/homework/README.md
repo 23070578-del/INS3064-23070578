@@ -1,59 +1,91 @@
-# Week 12 Homework
+# INS3064 Homework 12 — Product Management System
 
-This folder contains Week 12 homework assignments.
-# INS3064 – Week 12 Homework 12
-## Product Management System
+A PHP MVC application for managing product categories and products with MySQL/MariaDB. It includes product image uploads, catalog search and filtering, and paginated product listings.
 
-### 1. Project Overview
-This project is a Product Management System developed using PHP and MySQL. It allows users to manage product categories and products.
+## Technologies
 
-### 2. Technologies Used
-- PHP
-- MySQL
-- PDO
-- HTML
-- CSS
-- MVC Architecture
-- XAMPP
+- PHP 8
+- MySQL or MariaDB
+- PDO with prepared statements
+- HTML5 and CSS
+- XAMPP / Apache
 
-### 3. Main Features
-- Create, view, edit and delete product categories.
-- Create, view, edit and delete products.
-- Upload product images.
-- Search products by name.
-- Filter products by category.
-- Use search and category filters together.
-- Display products with pagination (10 products per page).
-- Validate user input and display success or error messages.
+## Required software
 
-### 4. Database
-Database name: `product_management`
+- XAMPP with Apache and MySQL enabled
+- PHP Fileinfo extension enabled for image MIME validation
+- A browser
 
-The system uses two main tables:
-- `categories`
-- `products`
+## Database setup
 
-### 5. How to Run
-1. Start Apache and MySQL in XAMPP.
-2. Create the `product_management` database in phpMyAdmin.
-3. Import the SQL file from the `sql` folder.
-4. Check the database configuration in `config/database.php`.
-5. Open the application in your browser:
+1. Start Apache and MySQL in the XAMPP Control Panel.
+2. Open `http://localhost/phpmyadmin`.
+3. Use **Import** and select `sql/schema.sql`.
+4. Confirm the `product_management` database contains `categories` and `products`.
 
-   http://localhost/INS3064/product_app/public/
+The schema creates the database and tables and adds sample rows. Product categories may be left blank; deleting a category sets a linked product's `category_id` to `NULL`.
 
-### 6. Project Structure
-- `public/` – Entry point, CSS and uploaded images.
-- `app/controllers/` – Application controllers.
-- `app/models/` – Database models.
-- `app/views/` – User interface files.
-- `config/` – Database configuration.
-- `sql/` – Database schema.
+## Database configuration
 
-### 7. Demo Video
-Video title: INS3064 | Week 12 | Homework 12 – Product Management System
+The application loads its PDO connection from `config/database.php`. If your local MySQL host, database name, username, or password differs, update those values in that file. Keep database credentials out of public pages and version-controlled screenshots.
 
-Video link: https://youtu.be/TUaXFd6m1ss
-### 8. Student Information
-Course: INS3064  
-Assignment: Week 12 Homework 12
+## Run with XAMPP
+
+1. Place this project at `C:\xampp2\htdocs\INS3064\product_app` (or use the equivalent `htdocs` location on your computer).
+2. Make sure `public/uploads/` exists and is writable by Apache.
+3. Enable PHP's Fileinfo extension in the XAMPP PHP configuration if it is not already enabled.
+4. Start Apache and MySQL.
+5. Open **http://localhost/INS3064/product_app/public/index.php**.
+
+## Features
+
+- Category create, list, edit, and POST delete
+- Product create, list, detail, edit, and POST delete
+- Optional category assignment with database `ON DELETE SET NULL` behavior
+- JPEG, PNG, and GIF uploads (maximum 2 MB), MIME/extension validation, generated filenames, and safe replacement/deletion
+- Partial product-name search and category filtering, including combined filters
+- Ten products per page with filter-preserving pagination
+- Session flash messages, CSRF token checks, server-side validation, and escaped output
+- Responsive admin dashboard and catalog interface
+
+## Project structure
+
+```text
+product_app/
+├── config/
+│   └── database.php
+├── controllers/
+│   ├── CategoryController.php
+│   ├── DashboardController.php
+│   └── ProductController.php
+├── models/
+│   ├── CategoryModel.php
+│   ├── DashboardModel.php
+│   └── ProductModel.php
+├── public/
+│   ├── css/
+│   │   └── style.css
+│   ├── uploads/
+│   │   └── .htaccess
+│   ├── db_connection_test.php
+│   └── index.php
+├── sql/
+│   └── schema.sql
+└── views/
+    ├── categories/
+    │   ├── create.php
+    │   ├── edit.php
+    │   └── index.php
+    ├── dashboard/
+    │   └── index.php
+    ├── products/
+    │   ├── create.php
+    │   ├── edit.php
+    │   ├── index.php
+    │   └── view.php
+    └── layout.php
+```
+
+## Demo video
+
+Homework 12 demo video URL: **[Add your demo video URL here]**
