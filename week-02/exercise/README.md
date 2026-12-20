@@ -26,7 +26,7 @@ This exercise defines a reusable `isPrime()` function to identify prime numbers 
 
 ## Video Demonstration
 
-**Exercise Video:** [Insert your YouTube video link here]
+**Exercise Video:** https://youtu.be/zqDgF0bRw7A
 
 ## Key Learning Outcomes
 
