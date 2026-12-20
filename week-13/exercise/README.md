@@ -81,4 +81,4 @@ auth_app/
 
 ## Demo video
 
-Exercise 13 demo video URL: **[Add your Exercise 13 demo video URL here]**
+Exercise 13 demo video URL: https://youtu.be/2wgNohxx4V8
