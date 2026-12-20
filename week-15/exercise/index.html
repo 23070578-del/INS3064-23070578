@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Interactive UI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>jQuery Interactive Components</h1>
+
+        <section>
+            <h2>Accordion</h2>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">PHP Basics</button>
+                    <div class="accordion-content">
+                        <p>PHP is a server-side language used to build dynamic web applications.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">MySQL</button>
+                    <div class="accordion-content">
+                        <p>MySQL stores application data in structured tables and supports PDO queries.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">Sessions</button>
+                    <div class="accordion-content">
+                        <p>PHP sessions store server-side state for users between requests.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" type="button">jQuery</button>
+                    <div class="accordion-content">
+                        <p>jQuery simplifies DOM events, animations, and AJAX requests.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Tabs</h2>
+            <div class="tabs" role="tablist">
+                <button class="tab active" type="button" data-tab="overview">Overview</button>
+                <button class="tab" type="button" data-tab="features">Features</button>
+                <button class="tab" type="button" data-tab="contact">Contact</button>
+            </div>
+            <div class="tab-panel active" data-panel="overview">
+                <p>This interface demonstrates jQuery animations and event handling.</p>
+            </div>
+            <div class="tab-panel" data-panel="features">
+                <p>It includes an accordion, tabs, and an animated modal.</p>
+            </div>
+            <div class="tab-panel" data-panel="contact">
+                <p>Contact the course instructor using the course communication channel.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Modal</h2>
+            <button id="open-modal" type="button">Open Modal</button>
+        </section>
+    </main>
+
+    <div id="modal-overlay" class="modal-overlay" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <h2 id="modal-title">Exercise 15 Modal</h2>
+            <p>This modal closes with the button, overlay, or Escape key.</p>
+            <button id="close-modal" type="button">Close</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script>
+        $(function () {
+            $('.accordion-content').hide();
+
+            $('.accordion-header').on('click', function () {
+                var $header = $(this);
+                var $content = $header.next('.accordion-content');
+                var $otherHeaders = $('.accordion-header').not($header);
+
+                $otherHeaders.removeClass('active');
+                $otherHeaders.next('.accordion-content').slideUp();
+                $header.toggleClass('active');
+                $content.slideToggle();
+            });
+
+            $('.tab').on('click', function () {
+                var tabName = $(this).data('tab');
+                $('.tab').removeClass('active');
+                $(this).addClass('active');
+                $('.tab-panel').removeClass('active').hide();
+                $('.tab-panel[data-panel="' + tabName + '"]').addClass('active').fadeIn();
+            });
+
+            function openModal() {
+                $('#modal-overlay').fadeIn(200).attr('aria-hidden', 'false');
+            }
+
+            function closeModal() {
+                $('#modal-overlay').fadeOut(200).attr('aria-hidden', 'true');
+            }
+
+            $('#open-modal').on('click', openModal);
+            $('#close-modal').on('click', closeModal);
+            $('#modal-overlay').on('click', function (event) {
+                if (event.target === this) {
+                    closeModal();
+                }
+            });
+            $(document).on('keydown', function (event) {
+                if (event.key === 'Escape' && $('#modal-overlay').is(':visible')) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
